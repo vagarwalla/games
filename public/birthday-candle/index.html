@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Make a Wish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, playful, a little hushed — the moment before the wish
+   IDEA: a dimmed party room, one candle on a cupcake, your breath is the swipe
+   PICTURE: big glowing candle centred, cupcake base, halo of light on the dark
+   COLOUR and TYPE: berry-night ground, frosting pink, flame gold; Shrikhand + Nunito
+   LAYOUT: one screen — greeting, candle stage, a quiet hint and controls below */
+:root{color-scheme:dark;--bg:#24102a;--bg2:#3a1640;--ink:#fbeef4;--soft:#d9b8cc;--pink:#ff8fb6;--gold:#ffc94a;--cream:#fff3dc}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(ellipse at 50% 42%,var(--bg2),var(--bg) 70%);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow:hidden;display:flex;flex-direction:column;align-items:center;-webkit-user-select:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{text-align:center;padding:clamp(18px,4vh,40px) 16px 0;z-index:2}
+h1{font:400 clamp(30px,6vw,50px)/1.05 Shrikhand,Georgia,serif;margin:0;text-wrap:balance;color:var(--ink)}
+.sub{margin:8px 0 0;color:var(--soft);font-size:17px;min-height:1.6em;transition:opacity .4s}
+</style>
+<header>
+  <h1 id="title">Happy birthday!</h1>
+  <p class="sub" id="sub">Make a wish, then swipe hard across the flame to blow it out.</p>
+</header>
+
+<style>
+#stage{position:relative;flex:1;width:100%;max-width:640px;touch-action:none;cursor:grab}
+#stage svg{position:absolute;inset:0;width:100%;height:100%}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+#halo{transition:opacity .6s}
+#flicker{animation:flick .13s infinite alternate ease-in-out;transform-origin:200px 196px}
+@keyframes flick{from{transform:scale(1,1) skewX(-1.5deg)}to{transform:scale(.96,1.05) skewX(1.5deg)}}
+#flame{transform-origin:200px 196px;transition:opacity .25s}
+.out #flame{opacity:0}.out #halo{opacity:0}
+</style>
+<div id="stage" aria-label="Birthday candle. Swipe across it, or hold the Blow button, to blow it out.">
+<svg viewBox="0 0 400 460" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#ffc94a" stop-opacity=".55"/>
+      <stop offset=".4" stop-color="#ff9a4a" stop-opacity=".18"/>
+      <stop offset="1" stop-color="#ff9a4a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="fl" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#ff7a1a"/><stop offset=".45" stop-color="#ffc94a"/><stop offset="1" stop-color="#fff6c8"/>
+    </linearGradient>
+    <linearGradient id="wax" x1="0" x2="1">
+      <stop offset="0" stop-color="#e9d6c0"/><stop offset=".35" stop-color="#fff8ec"/><stop offset="1" stop-color="#d8c2aa"/>
+    </linearGradient>
+    <pattern id="stripes" width="40" height="40" patternUnits="userSpaceOnUse" patternTransform="rotate(-28)">
+      <rect width="40" height="40" fill="url(#wax)"/><rect width="14" height="40" fill="#ff8fb6" opacity=".85"/>
+    </pattern>
+    <linearGradient id="cup" x1="0" x2="1">
+      <stop offset="0" stop-color="#7a3a8c"/><stop offset=".4" stop-color="#a957b8"/><stop offset="1" stop-color="#5d2a6c"/>
+    </linearGradient>
+  </defs>
+  <circle id="halo" cx="200" cy="170" r="190" fill="url(#glow)"/>
+  <!-- table shadow -->
+  <ellipse cx="200" cy="440" rx="130" ry="14" fill="#000" opacity=".35"/>
+  <!-- cupcake wrapper -->
+  <path d="M95 345 L305 345 L282 438 L118 438 Z" fill="url(#cup)"/>
+  <g stroke="#4a1f57" stroke-width="3" opacity=".55">
+    <line x1="125" y1="345" x2="138" y2="438"/><line x1="160" y1="345" x2="166" y2="438"/>
+    <line x1="200" y1="345" x2="200" y2="438"/><line x1="240" y1="345" x2="234" y2="438"/>
+    <line x1="275" y1="345" x2="262" y2="438"/>
+  </g>
+  <!-- frosting -->
+  <path d="M82 350 C70 320 100 300 125 305 C120 275 165 262 185 280 C195 252 245 255 250 282 C275 268 315 285 305 312 C335 318 330 352 312 356 Z" fill="#ff8fb6"/>
+  <path d="M110 318 C130 300 150 300 165 295 M215 280 C235 272 250 280 258 292" stroke="#ffd0e1" stroke-width="7" fill="none" stroke-linecap="round" opacity=".8"/>
+  <g fill="#ffc94a"><rect x="120" y="330" width="12" height="4" rx="2" transform="rotate(30 126 332)"/><rect x="270" y="322" width="12" height="4" rx="2" transform="rotate(-40 276 324)"/><rect x="230" y="338" width="12" height="4" rx="2"/></g>
+  <g fill="#8fe3ff"><rect x="160" y="325" width="12" height="4" rx="2" transform="rotate(-20 166 327)"/><rect x="290" y="342" width="12" height="4" rx="2" transform="rotate(60 296 344)"/></g>
+  <!-- candle -->
+  <rect x="182" y="205" width="36" height="105" rx="5" fill="url(#stripes)"/>
+  <rect x="182" y="205" width="36" height="105" rx="5" fill="none" stroke="#000" stroke-opacity=".08"/>
+  <ellipse cx="200" cy="206" rx="18" ry="5" fill="#fff8ec"/>
+  <path d="M200 206 q-2 -6 0 -12" stroke="#2a1a14" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <!-- flame -->
+  <g id="flame"><g id="flicker">
+    <path d="M200 92 C214 128 232 150 230 172 C228 192 214 202 200 202 C186 202 172 192 170 172 C168 150 186 128 200 92 Z" fill="url(#fl)"/>
+    <path d="M200 150 C206 166 214 176 212 186 C210 196 205 199 200 199 C195 199 190 196 188 186 C186 176 194 166 200 150 Z" fill="#6fb7ff" opacity=".55"/>
+  </g></g>
+</svg>
+</div>
+<canvas id="fx"></canvas>
+
+<style>
+footer{width:100%;max-width:520px;padding:0 20px clamp(18px,4vh,36px);display:flex;flex-direction:column;align-items:center;gap:12px;z-index:2}
+.meter{width:100%;height:10px;border-radius:99px;background:rgba(255,255,255,.12);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));border-radius:99px}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:700 16px Nunito,sans-serif;min-height:46px;padding:0 22px;border-radius:99px;border:2px solid var(--pink);background:transparent;color:var(--ink);cursor:pointer;touch-action:none}
+button.main{background:var(--pink);color:#2a0f2e;border-color:var(--pink)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button[hidden]{display:none}
+.tip{font-size:13px;color:var(--soft);margin:0;text-align:center}
+</style>
+<footer>
+  <div class="meter" aria-hidden="true"><i id="bar"></i></div>
+  <div class="row">
+    <button class="main" id="mic">Blow with your mic</button>
+    <button id="blow">Hold to blow</button>
+    <button id="relight" hidden>Light it again</button>
+  </div>
+  <p class="tip">To put a name on it, add it to the end of the link, like <b>#Sam</b> or <b>#Mary-Jane</b>.</p>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const stage=$('stage'),flame=$('flame'),bar=$('bar'),sub=$('sub'),title=$('title'),blowBtn=$('blow'),relight=$('relight'),fx=$('fx'),ctx=fx.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function setName(){
+  const n=decodeURIComponent(location.hash.slice(1)).replace(/[-_]+/g,' ').trim().slice(0,30);
+  title.textContent=n?`Happy birthday, ${n}!`:'Happy birthday!';
+}
+setName();addEventListener('hashchange',setName);
+
+let energy=0,lean=0,targetLean=0,out=false,holding=false,last=null,lastT=performance.now();
+let parts=[];
+
+function size(){fx.width=innerWidth*devicePixelRatio;fx.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}
+size();addEventListener('resize',size);
+
+// wick position on screen, for smoke
+function wick(){const r=stage.querySelector('svg').getBoundingClientRect();const s=Math.min(r.width/400,r.height/460);
+  return {x:r.left+r.width/2,y:r.top+r.height/2+(196-230)*s,s}}
+
+// swipe = breath
+stage.addEventListener('pointerdown',e=>{last={x:e.clientX,y:e.clientY,t:e.timeStamp};stage.setPointerCapture(e.pointerId)});
+stage.addEventListener('pointermove',e=>{
+  if(!last||out)return;
+  const dt=Math.max(e.timeStamp-last.t,1),dx=e.clientX-last.x,dy=e.clientY-last.y;
+  const v=Math.hypot(dx,dy)/dt; // px per ms
+  const w=wick(),near=Math.abs(e.clientY-w.y)<160*w.s+60;
+  if(near&&v>0.4){energy+=Math.min(v,4)*dt/900;targetLean=Math.max(-40,Math.min(40,dx/dt*14))}
+  last={x:e.clientX,y:e.clientY,t:e.timeStamp};
+});
+const endSwipe=()=>{last=null};
+stage.addEventListener('pointerup',endSwipe);stage.addEventListener('pointercancel',endSwipe);
+
+// hold button = steady breath
+const startHold=e=>{e.preventDefault();if(!out)holding=true};
+const stopHold=()=>{holding=false};
+blowBtn.addEventListener('pointerdown',startHold);
+['pointerup','pointerleave','pointercancel'].forEach(t=>blowBtn.addEventListener(t,stopHold));
+blowBtn.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();if(!out)holding=true}});
+blowBtn.addEventListener('keyup',stopHold);
+blowBtn.addEventListener('contextmenu',e=>e.preventDefault());
+
+// microphone = real breath
+const micBtn=$('mic');let analyser=null,buf=null,micLevel=0;
+micBtn.addEventListener('click',async()=>{
+  if(analyser){return}
+  micBtn.textContent='Allow the mic…';
+  try{
+    if(!navigator.mediaDevices?.getUserMedia)throw new Error('none');
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+    const ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();
+    const src=ac.createMediaStreamSource(stream);
+    analyser=ac.createAnalyser();analyser.fftSize=1024;src.connect(analyser);
+    buf=new Float32Array(analyser.fftSize);
+    micBtn.textContent='Mic on — blow!';micBtn.disabled=true;
+    sub.textContent='Make a wish, then blow into your mic.';
+  }catch(err){
+    analyser=null;micBtn.textContent='Mic not available here';micBtn.disabled=true;
+    sub.textContent='No mic here, so swipe hard across the flame instead.';
+  }
+});
+function readMic(){
+  if(!analyser)return 0;
+  analyser.getFloatTimeDomainData(buf);
+  let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];
+  const rms=Math.sqrt(s/buf.length);
+  micLevel+=(rms-micLevel)*0.3;
+  return micLevel;
+}
+
+relight.addEventListener('click',()=>{
+  out=false;energy=0;lean=0;targetLean=0;document.body.classList.remove('out');
+  relight.hidden=true;blowBtn.hidden=false;blowBtn.focus();
+  sub.textContent=analyser?'Make a wish, then blow into your mic.':'Make a wish, then swipe hard across the flame to blow it out.';
+});
+
+function blowOut(){
+  out=true;holding=false;document.body.classList.add('out');
+  blowBtn.hidden=true;relight.hidden=false;
+  sub.textContent='Your wish is on its way.';
+  const w=wick();
+  for(let i=0;i<26;i++)parts.push({k:'smoke',x:w.x,y:w.y,vx:(Math.random()-.5)*.4+lean*.01,vy:-.6-Math.random()*.6,r:4+Math.random()*6,life:1,d:.004+Math.random()*.004,delay:i*5});
+  if(!reduce){const cols=['#ff8fb6','#ffc94a','#8fe3ff','#c9f27a','#fff3dc','#b98cff'];
+    for(let i=0;i<160;i++){const a=Math.random()*Math.PI*2,sp=3+Math.random()*7;
+      parts.push({k:'conf',x:innerWidth/2,y:innerHeight*.45,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,w:6+Math.random()*6,h:3+Math.random()*4,rot:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%cols.length],life:1,d:.004+Math.random()*.004,delay:0})}}
+}
+
+function tick(t){
+  const dt=Math.min(t-lastT,50);lastT=t;
+  if(!out){
+    if(holding){energy+=dt/1300;targetLean=28+Math.sin(t/60)*6}
+    const m=readMic();
+    if(m>0.05){ // a breath on the mic is loud, steady noise
+      energy+=Math.min((m-0.05)*12,2.5)*dt/1000;
+      targetLean=Math.min(40,8+m*120)+Math.sin(t/50)*5;
+    }else if(analyser&&!holding&&!last)targetLean*=0.9;
+    energy=Math.max(0,energy-dt/2600);
+    if(!holding&&!last)targetLean*=0.9;
+    lean+=(targetLean-lean)*0.2;
+    const e=Math.min(energy,1);
+    flame.style.transform=`rotate(${lean}deg) scale(${1-e*.45},${1-e*.3+Math.abs(lean)/200})`;
+    flame.style.opacity=String(1-e*.5);
+    bar.style.width=(e*100)+'%';
+    if(energy>=1)blowOut();
+  }else bar.style.width='0%';
+
+  ctx.clearRect(0,0,innerWidth,innerHeight);
+  parts=parts.filter(p=>p.life>0);
+  for(const p of parts){
+    if(p.delay>0){p.delay--;continue}
+    p.life-=p.d*dt/16;
+    if(p.k==='smoke'){p.x+=p.vx+Math.sin(t/400+p.r)*.3;p.y+=p.vy;p.r+=.08;
+      ctx.fillStyle=`rgba(220,210,225,${Math.max(p.life,0)*.22})`;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);ctx.fill()}
+    else{p.vy+=.18;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.rot+=p.vr;
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.globalAlpha=Math.max(p.life,0);ctx.fillStyle=p.c;ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h);ctx.restore()}
+  }
+  requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>

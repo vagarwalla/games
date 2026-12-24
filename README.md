@@ -11,6 +11,12 @@ named for the hub it could become.
 `/bomb` is a static page, `public/bomb/index.html`: an unofficial, readable
 version of the *Keep Talking and Nobody Explodes* bomb manual, with mods.
 
+## Deploying
+
+Every push to `main` deploys to Fly through `.github/workflows/deploy.yml`. It
+needs one repository secret, `FLY_API_TOKEN`: a deploy token for the
+`games-vaidehiagarwalla` app.
+
 ## Running it
 
     npm install

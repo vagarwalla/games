@@ -9,6 +9,10 @@ const nextConfig: NextConfig = {
       { source: "/", destination: "/orient-express", permanent: false },
     ];
   },
+  // The bomb manual is one static page: public/bomb/index.html.
+  async rewrites() {
+    return [{ source: "/bomb", destination: "/bomb/index.html" }];
+  },
 };
 
 export default nextConfig;

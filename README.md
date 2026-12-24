@@ -6,7 +6,10 @@ no configuration.
 
 Deployed to Fly as `games-vaidehiagarwalla`, served at
 games.vaidehiagarwalla.com. `/` redirects to `/orient-express` — the repo is
-named for the hub it could become, but there is one game in it.
+named for the hub it could become.
+
+`/bomb` is a static page, `public/bomb/index.html`: an unofficial, readable
+version of the *Keep Talking and Nobody Explodes* bomb manual, with mods.
 
 ## Running it
 
